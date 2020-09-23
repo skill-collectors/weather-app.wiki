@@ -29,11 +29,15 @@ GitHub Actions uses a concept of a workflow to determine what jobs and steps wit
 
 From the root of your repository run the following commands:
 
-`$ mkdir .github/workflows/
-`$ touch .github/workflows/main.yml`
+```
+$ mkdir .github/workflows/
+$ touch .github/workflows/main.yml
+
+```
 
 Inside the main.yml file we will add the following:
 
+```
 name: CI
 on: [push]
 jobs:
@@ -51,6 +55,7 @@ jobs:
       run: yarn install && npm run-script build
     - name: Deploy static site to S3 bucket
       run: aws s3 sync ./dist/ s3://<your-website-bucket> --delete
+```
 
 Here we see three steps defined in our build job. 
 
