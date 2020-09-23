@@ -63,7 +63,7 @@ The first one is an AWS provided action that takes our secrets that we configure
 Then we build the site before uploading it to S3. 
 Our final step is then running aws s3 sync via the AWS CLI to sync our dist folder to our S3 bucket. 
 
-We use the --delete flag in the CLI call to delete any files that are in the S3 bucket but not in our dist folder.
+We use the `--delete` flag in the CLI call to delete any files that are in the S3 bucket but not in our dist folder.
 Now if we commit this new workflow file we should then be able to see in the Actions section of our GitHub repository that the job runs to completion.
 
 We now have continuous deployment configured for our static website repository living on GitHub but deploying to our S3 bucket.
